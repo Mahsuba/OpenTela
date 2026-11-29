@@ -38,6 +38,12 @@ func heteroFilter(c *gin.Context, candidates []string) (kept []string, ok bool) 
 		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "no provider meets the hardware needs", "refused": refused})
 		return nil, false
 	}
+	if mode == "score" && placement.NeedsGPU(job) {
+		n := len(kept)
+		var best int64
+		kept, best = keepMostFree(kept, job, peerHardware)
+		common.Logger.Infof("hetero score: kept %d of %d, most free %d MiB", len(kept), n, best)
+	}
 	return kept, true
 }
 

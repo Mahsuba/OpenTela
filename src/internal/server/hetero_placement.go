@@ -24,6 +24,7 @@ var ccPattern = regexp.MustCompile(`^[0-9]+\.[0-9]+$`)
 
 // heteroMode reads hetero.placement (env OF_HETERO_PLACEMENT).
 // "" or "off" = ETH routing, unchanged. "strict" = hardware filter on.
+// "score" = strict, then keep the most free GPU memory (hetero_score.go).
 // Any other value is an error, so a typo cannot quietly run the wrong mode.
 func heteroMode(v string) (string, error) {
 	switch strings.ToLower(strings.TrimSpace(v)) {
@@ -31,8 +32,10 @@ func heteroMode(v string) (string, error) {
 		return "off", nil
 	case "strict":
 		return "strict", nil
+	case "score":
+		return "score", nil
 	}
-	return "", fmt.Errorf("hetero.placement must be off or strict, got %q", v)
+	return "", fmt.Errorf("hetero.placement must be off, strict or score, got %q", v)
 }
 
 // jobFromHeaders turns the X-Otela-Need-* headers into a placement.Job.
