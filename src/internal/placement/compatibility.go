@@ -1,7 +1,7 @@
 package placement
 
 // hetero (OpenTela-Hetero, not upstream): answers "can this node run
-// this job?" before any node is picked. Not called by the router yet.
+// this job?" before any node is picked. server/hetero_placement.go calls it.
 
 import (
 	"fmt"
